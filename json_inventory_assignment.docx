@@ -1,0 +1,95 @@
+Working with Files and JSON in Python
+Introduction
+
+This assignment demonstrates how Python can be used to work with JSON files. The program reads book inventory data from a JSON file, updates the data by adding a new book, saves the updated inventory, and finally displays the book details.
+
+JSON File (inventory.json)
+
+The JSON file contains the initial inventory of books.
+
+[
+    {
+        "title": "The Alchemist",
+        "author": "Paulo Coelho",
+        "price": 12.99,
+        "in_stock": true
+    },
+    {
+        "title": "1984",
+        "author": "George Orwell",
+        "price": 9.99,
+        "in_stock": true
+    }
+]
+Explanation of JSON File
+
+The JSON file stores the book inventory data. Each book is represented as a JSON object containing the following attributes:
+
+title – the name of the book
+
+author – the author of the book
+
+price – the cost of the book
+
+in_stock – indicates whether the book is available in stock
+
+The JSON file contains a list of book objects.
+
+Python Program (inventory_manager.py)
+import json
+
+# Read the JSON file
+with open("inventory.json", "r") as file:
+    inventory = json.load(file)
+
+# Print total number of books
+print("Total books:", len(inventory))
+
+
+# New book to add
+new_book = {
+    "title": "Atomic Habits",
+    "author": "James Clear",
+    "price": 14.99,
+    "in_stock": True
+}
+
+# Add new book to inventory
+inventory.append(new_book)
+
+
+# Save updated inventory
+with open("inventory.json", "w") as file:
+    json.dump(inventory, file, indent=4)
+
+
+# Display the inventory
+with open("inventory.json", "r") as file:
+    updated_inventory = json.load(file)
+
+for book in updated_inventory:
+    print("Title:", book["title"], "| Author:", book["author"], "| Price: $" + str(book["price"]))
+Explanation of Python Code
+
+First, the json module is imported so that Python can work with JSON files.
+
+The program opens the file inventory.json using the with open() statement in read mode ("r").
+The function json.load() converts the JSON data into a Python list so that the data can be processed easily.
+
+The program then prints the total number of books in the inventory using the len() function.
+
+Next, a new book titled Atomic Habits by James Clear is created using a Python dictionary.
+This dictionary contains information about the book such as title, author, price, and stock availability.
+
+The new book is added to the inventory list using the append() method.
+
+After updating the inventory, the program opens the JSON file in write mode ("w") and saves the updated data using json.dump().
+The parameter indent=4 is used to format the JSON file in a readable way.
+
+Finally, the program reads the updated file again and prints the details of each book using a for loop.
+
+Sample Output
+Total books: 2
+Title: The Alchemist | Author: Paulo Coelho | Price: $12.99
+Title: 1984 | Author: George Orwell | Price: $9.99
+Title: Atomic Habits | Author: James Clear | Price: $14.99
